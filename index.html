@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exact Calculator — decimal arithmetic that does not drift</title>
+    <meta
+      name="description"
+      content="A dependency-free calculator that computes in exact decimal arithmetic, so 0.1 + 0.2 is 0.3."
+    />
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>Exact Calculator</h1>
+          <p>Decimal arithmetic, no floating-point drift</p>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-live="off">Light</button>
+      </header>
+
+      <section class="calculator" aria-label="Calculator">
+        <div class="screen">
+          <p class="expression" data-expression></p>
+          <p class="display" data-display data-state="ok" role="status" aria-live="polite">0</p>
+        </div>
+
+        <div class="pad" data-pad role="group" aria-label="Keypad">
+          <button class="key key--fn" type="button" data-key="clear">AC</button>
+          <button class="key key--fn" type="button" data-key="back" aria-label="Backspace">⌫</button>
+          <button class="key key--fn" type="button" data-key="percent">%</button>
+          <button class="key key--op" type="button" data-key="/" aria-label="Divide">÷</button>
+
+          <button class="key" type="button" data-key="7">7</button>
+          <button class="key" type="button" data-key="8">8</button>
+          <button class="key" type="button" data-key="9">9</button>
+          <button class="key key--op" type="button" data-key="*" aria-label="Multiply">×</button>
+
+          <button class="key" type="button" data-key="4">4</button>
+          <button class="key" type="button" data-key="5">5</button>
+          <button class="key" type="button" data-key="6">6</button>
+          <button class="key key--op" type="button" data-key="-" aria-label="Subtract">−</button>
+
+          <button class="key" type="button" data-key="1">1</button>
+          <button class="key" type="button" data-key="2">2</button>
+          <button class="key" type="button" data-key="3">3</button>
+          <button class="key key--op" type="button" data-key="+" aria-label="Add">+</button>
+
+          <button class="key key--fn" type="button" data-key="sign" aria-label="Toggle sign">±</button>
+          <button class="key" type="button" data-key="0">0</button>
+          <button class="key" type="button" data-key="." aria-label="Decimal point">.</button>
+          <button class="key key--equals" type="button" data-key="=" aria-label="Equals">=</button>
+        </div>
+      </section>
+
+      <p class="visually-hidden" aria-live="polite" data-announcer></p>
+
+      <footer class="foot">
+        <span>Keyboard: <kbd>0-9</kbd> <kbd>+ − × ÷</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></span>
+        <span>MIT licensed</span>
+      </footer>
+    </main>
+
+    <script type="module" src="src/ui.js"></script>
+    <script type="module">
+      // Theme toggle lives in the page, not the engine: it is presentation.
+      const button = document.querySelector("[data-theme-toggle]");
+      button.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        button.textContent = next === "dark" ? "Light" : "Dark";
+      });
+    </script>
+  </body>
+</html>
