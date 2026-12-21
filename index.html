@@ -12,6 +12,26 @@
     <link rel="stylesheet" href="assets/app.css" />
   </head>
   <body>
+    <!-- file:// guard -->
+    <script>
+      (() => {
+        if (location.protocol !== "file:") return;
+
+        const mount = () =>
+          document.body.insertAdjacentHTML(
+            "afterbegin",
+            '<div class="protocol-banner" role="alert" data-protocol-banner>' +
+              '<strong>Open this over HTTP, not from a file.</strong>' +
+              '<span>ES modules cannot load from <code>file://</code>, so the app cannot start. ' +
+              'Run <code>npm start</code> in the project folder and open the URL it prints.</span>' +
+              "</div>"
+          );
+
+        if (document.body) mount();
+        else document.addEventListener("DOMContentLoaded", mount, { once: true });
+      })();
+    </script>
+
     <main class="shell">
       <header class="header">
         <div>
@@ -37,42 +57,3 @@
           <button class="key" type="button" data-key="8">8</button>
           <button class="key" type="button" data-key="9">9</button>
           <button class="key key--op" type="button" data-key="*" aria-label="Multiply">×</button>
-
-          <button class="key" type="button" data-key="4">4</button>
-          <button class="key" type="button" data-key="5">5</button>
-          <button class="key" type="button" data-key="6">6</button>
-          <button class="key key--op" type="button" data-key="-" aria-label="Subtract">−</button>
-
-          <button class="key" type="button" data-key="1">1</button>
-          <button class="key" type="button" data-key="2">2</button>
-          <button class="key" type="button" data-key="3">3</button>
-          <button class="key key--op" type="button" data-key="+" aria-label="Add">+</button>
-
-          <button class="key key--fn" type="button" data-key="sign" aria-label="Toggle sign">±</button>
-          <button class="key" type="button" data-key="0">0</button>
-          <button class="key" type="button" data-key="." aria-label="Decimal point">.</button>
-          <button class="key key--equals" type="button" data-key="=" aria-label="Equals">=</button>
-        </div>
-      </section>
-
-      <p class="visually-hidden" aria-live="polite" data-announcer></p>
-
-      <footer class="foot">
-        <span>Keyboard: <kbd>0-9</kbd> <kbd>+ − × ÷</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></span>
-        <span>MIT licensed</span>
-      </footer>
-    </main>
-
-    <script type="module" src="src/ui.js"></script>
-    <script type="module">
-      // Theme toggle lives in the page, not the engine: it is presentation.
-      const button = document.querySelector("[data-theme-toggle]");
-      button.addEventListener("click", () => {
-        const root = document.documentElement;
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        button.textContent = next === "dark" ? "Light" : "Dark";
-      });
-    </script>
-  </body>
-</html>
