@@ -4,12 +4,15 @@ A dependency-free calculator that computes in **exact decimal arithmetic**, so `
 
 Most keypad demos use IEEE-754 floats and show `0.30000000000000004`. This one does the arithmetic in scaled integers with `BigInt`, the way money is handled in production systems, then formats the result for display. No framework, no build step, no runtime dependencies — three files and a test suite.
 
-## Run it
+## Run it locally
 
 ```bash
 npm start          # http://localhost:4173
 npm test           # 15 tests, node:test, no install required
 ```
+
+`npm start` is a 40-line static server (`scripts/serve.js`, standard library only). Opening `index.html` directly from disk will not work: browsers block ES modules over `file://`, so you get a CORS error that looks like a broken app. A banner will appear if you open the page from `file://`.
+
 
 `npm start` is a 40-line static server (`scripts/serve.js`, standard library only). Opening `index.html` directly from disk will not work: browsers block ES modules over `file://`, so you get a CORS error that looks like a broken app.
 
@@ -65,3 +68,5 @@ Limits: 12 decimal places (`MAX_SCALE`), 20 significant integer digits (`MAX_DIG
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+[![Vercel Deployment](https://vercel.com/api/v1/badge?project=exact-calculator&repo=obiriandrewm-create/calculator-app)](https://vercel.com/obiriandrewm-create/calculator-app)
